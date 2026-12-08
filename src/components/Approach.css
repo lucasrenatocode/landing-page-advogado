@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Abordagem: face própria, mais encorpada, para leitura confortável
+   (os traços finos do Bodoni ficavam fracos em tamanho grande)
+   ========================================================================== */
+.approach {
+  --approach-serif: 'Gloock', Georgia, 'Times New Roman', serif;
+}
+.approach .h2,
+.principles__word {
+  font-family: var(--approach-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.approach .h2 {
+  line-height: 1.08;
+}
+.approach .h2 em,
+.principles li:nth-child(2) .principles__word {
+  font-style: normal;
+}
+.principles__word {
+  font-size: clamp(2.4rem, 5.6vw, 5rem);
+  line-height: 1.05;
+}
+@media (max-width: 760px) {
+  .principles__word {
+    font-size: clamp(2.3rem, 12vw, 3.4rem);
+  }
+}
