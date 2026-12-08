@@ -1,0 +1,257 @@
+/* ==========================================================================
+   Hero — reconstrução fiel da referência (desktop como base, 1543 × 844)
+   Medidas em vw/svh derivadas da referência.
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: max(100svh, 40rem);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 34% 46% at 73% 56%, rgba(133, 99, 44, 0.17), transparent 72%),
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201, 165, 104, 0.04), transparent 70%),
+    #0b0908;
+}
+
+/* Filetes verticais dourados, muito discretos, que emolduram a composição */
+.hero__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(201, 165, 104, 0.17);
+  transform-origin: top;
+  z-index: 0;
+}
+.hero__edge--l {
+  left: 4.3vw;
+}
+.hero__edge--r {
+  right: 1.9vw;
+}
+
+/* Palco da balança 3D */
+.hero__stage {
+  position: absolute;
+  z-index: 0;
+  left: 56.2vw;
+  width: 32.8vw;
+  top: 28%;
+  height: 55%;
+  pointer-events: none;
+}
+.scale3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.scale3d__poster,
+.scale3d__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.scale3d__poster {
+  object-fit: contain;
+  transition: opacity 700ms var(--ease-out);
+}
+.scale3d__canvas {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+.scale3d.is-live .scale3d__canvas {
+  opacity: 1;
+}
+.scale3d.is-live .scale3d__poster {
+  opacity: 0;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 8rem 0 clamp(2rem, 6.4svh, 4.2rem) 5.2vw;
+}
+
+.hero__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.9rem, 7.06vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.028em;
+  color: #f6f1e7;
+}
+.hero__title em {
+  color: var(--gold);
+  padding-right: 0.05em;
+}
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+.line__in {
+  display: block;
+}
+
+.hero__line {
+  display: block;
+  width: 70vw;
+  height: 1px;
+  margin-top: clamp(1.6rem, 4.6svh, 3rem);
+  background: rgba(201, 165, 104, 0.34);
+  transform-origin: left;
+}
+
+.hero__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  width: 70vw;
+  margin-top: clamp(1.1rem, 3svh, 1.9rem);
+}
+.hero__lead {
+  max-width: 27rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #b5ada1;
+}
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem 2rem;
+  padding-right: 1.3vw;
+}
+.hero .btn {
+  min-height: 3rem;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.hero__more {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  min-height: 2.75rem;
+}
+
+/* Entrada única (só com JS: sem JS tudo permanece visível) */
+.js .hero .line__in {
+  transform: translateY(108%);
+  transition: transform 900ms var(--ease-out);
+}
+.js .hero .line:nth-child(2) .line__in {
+  transition-delay: 90ms;
+}
+.js .hero__edge {
+  transform: scaleY(0);
+  transition: transform 1400ms var(--ease-in-out) 150ms;
+}
+.js .hero__stage {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 1500ms var(--ease-out) 250ms,
+    transform 1500ms var(--ease-out) 250ms;
+}
+.js .hero__line {
+  transform: scaleX(0);
+  transition: transform 1200ms var(--ease-in-out) 450ms;
+}
+.js .hero__foot {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 800ms var(--ease-out) 600ms,
+    transform 800ms var(--ease-out) 600ms;
+}
+.js .hero.is-ready .line__in,
+.js .hero.is-ready .hero__edge,
+.js .hero.is-ready .hero__line,
+.js .hero.is-ready .hero__stage,
+.js .hero.is-ready .hero__foot {
+  transform: none;
+}
+.js .hero.is-ready .hero__stage,
+.js .hero.is-ready .hero__foot {
+  opacity: 1;
+}
+
+@media (max-width: 980px) {
+  .hero__stage {
+    left: 50vw;
+    width: 44vw;
+  }
+}
+
+/* Mobile: a balança vira o topo da composição; título, texto e botões empilham */
+@media (max-width: 760px) {
+  .hero {
+    align-items: stretch;
+  }
+  .hero__edge--l {
+    left: 3vw;
+  }
+  .hero__edge--r {
+    right: 3vw;
+  }
+  .hero__stage {
+    left: 10vw;
+    right: 10vw;
+    width: auto;
+    top: calc(var(--header-h) + 1svh);
+    height: 40svh;
+  }
+  .hero__content {
+    align-self: flex-end;
+    padding: 0 7vw 1.75rem;
+  }
+  .hero__title {
+    font-size: clamp(2.4rem, 11.4vw, 3.8rem);
+  }
+  .hero__title .line__in {
+    text-wrap: balance;
+  }
+  .hero__line,
+  .hero__foot {
+    width: 100%;
+  }
+  .hero__foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+  .hero__lead {
+    font-size: 0.9rem;
+    max-width: none;
+  }
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    padding-right: 0;
+    gap: 0.5rem;
+  }
+  .hero__more {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero .line__in,
+  .js .hero__edge,
+  .js .hero__stage,
+  .js .hero__line,
+  .js .hero__foot {
+    transform: none !important;
+    transition: opacity 400ms ease !important;
+  }
+}

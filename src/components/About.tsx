@@ -5,7 +5,7 @@ export default function About() {
   return (
     <section id="sobre" className="about" aria-labelledby="sobre-title">
       <div className="about__inner">
-        <figure className="about__figure" data-reveal="image">
+        <figure className="about__figure" data-reveal>
           <img
             src={photo}
             width="1170"
