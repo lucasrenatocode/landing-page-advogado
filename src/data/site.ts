@@ -3,7 +3,7 @@
  * sem confirmação (nem OAB, nem endereço, nem especialidades).
  */
 
-const WHATSAPP_NUMBER = '5581998498999'
+const WHATSAPP_NUMBER = '5581999848999'
 
 export const WHATSAPP_MESSAGE =
   'Olá, Camila! Conheci seu trabalho pelo site e gostaria de obter informações sobre atendimento jurídico.'
@@ -15,8 +15,8 @@ export const site = {
   tagline: 'Advocacia e Consultoria Jurídica',
   whatsapp: {
     href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
-    // Formatado a partir do link informado (5581998498999). Ver observação no relatório de entrega.
-    display: '+55 81 99849-8999',
+    // Número atualizado pelo cliente: 81 99984-8999
+    display: '+55 81 99984-8999',
   },
   instagram: {
     href: 'https://www.instagram.com/camilamonike/',
